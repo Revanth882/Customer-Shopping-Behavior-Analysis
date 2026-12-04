@@ -1,104 +1,192 @@
 # Customer Shopping Behavior Analysis
 
 ## Project Overview
-This project focuses on analyzing customer shopping behavior to identify purchasing patterns, customer preferences, spending habits, and customer segments.
 
-The objective is to extract meaningful business insights using Python, MySQL, and Power BI.
+This project explores customer shopping behavior using a dataset containing **3,900 purchase records and 18 columns**. The analysis examines spending patterns, product preferences, discounts, shipping choices, subscription status, and repeat-purchase behavior.
+
+The project uses **Python, MySQL, and Power BI** to prepare and analyze the data and present findings in an interactive dashboard.
 
 ## Business Problem
-Businesses need to understand customer purchasing behavior to improve customer satisfaction, increase revenue, and develop effective marketing strategies.
 
-This project analyzes customer shopping data to identify trends and provide actionable business recommendations.
+Businesses need to understand how customers shop so they can make better-informed decisions about product planning, promotions, customer engagement, and the shopping experience.
 
-## Tools & Technologies
+This project uses customer purchase data to investigate patterns and develop data-informed recommendations. The findings describe the available dataset; they do not establish that one factor causes another.
+
+## Project Objectives
+
+- Inspect and prepare the customer shopping dataset.
+- Explore purchase amounts, categories, customer groups, and shopping preferences.
+- Use SQL to answer business questions.
+- Build an interactive Power BI dashboard.
+- Summarize findings and propose practical recommendations.
+
+## Dataset Information
+
+- **Records:** 3,900
+- **Columns:** 18
+- **Domain:** Customer shopping behavior
+
+The dataset includes:
+
+- **Customer details:** age, gender, location, and subscription status.
+- **Purchase details:** item purchased, category, purchase amount, season, size, and color.
+- **Shopping behavior:** discount applied, promo code used, previous purchases, purchase frequency, review rating, and shipping type.
+- **Payment details:** payment method.
+
+The original analysis identified **37 missing values in the Review Rating column** and documents imputing them using the median rating for the corresponding product category.
+
+## Tools and Technologies
+
 - Python
 - Pandas
+- Matplotlib
+- Jupyter Notebook
 - MySQL
 - SQL
 - Power BI
-- Jupyter Notebook
-
-## Dataset Information
-- Total Records: 3,900
-- Total Columns: 18
-- Domain: Customer Shopping Behavior
-
-The dataset contains customer demographics, product information, purchase amounts, payment methods, shipping preferences, discounts, and subscription details.
 
 ## Project Workflow
 
-### 1. Data Cleaning and Analysis Using Python
-- Imported the dataset using Pandas.
-- Checked missing values.
-- Handled missing values.
-- Performed data type conversions.
-- Created new columns.
-- Performed exploratory data analysis.
+### 1. Python – Data Cleaning and Exploratory Analysis
 
-### 2. SQL Analysis Using MySQL
-Performed business analysis using:
-- Aggregate Functions
-- GROUP BY
-- Joins
+Python was used to load, inspect, clean, and explore the dataset.
+
+Work included:
+
+- Loading the CSV file into a Pandas DataFrame.
+- Reviewing data structure and summary statistics.
+- Checking and handling missing values.
+- Standardizing column names using snake_case.
+- Creating an `age_group` column.
+- Creating a `purchase_frequency_days` column.
+- Checking the relationship between `discount_applied` and `promo_code_used` and removing the redundant column in the cleaned dataset.
+- Exploring spending patterns by age group, product category, season, and subscription status.
+- Creating visualizations to compare selected measures.
+
+### 2. MySQL – Business Analysis
+
+The cleaned data was loaded into MySQL and analyzed using SQL queries.
+
+SQL concepts used include:
+
+- Aggregate functions
+- `WHERE` and `HAVING`
+- `GROUP BY` and `ORDER BY`
+- `CASE` expressions
 - Subqueries
-- CASE Statements
 - Common Table Expressions (CTEs)
-- Window Functions
+- Window functions
+- `COUNT`, `SUM`, and `AVG`
 
-### 3. Power BI Dashboard
-Developed an interactive dashboard to visualize customer shopping patterns and present important business insights.
+### 3. Power BI – Interactive Dashboard
+
+An interactive dashboard was created to summarize key measures and compare customer purchase patterns.
+
+**KPI cards**
+- Number of Customers
+- Average Spend
+- Average Review Rating
+- Total Revenue
+- Repeat Customer %
+- Discount Usage %
+
+**Charts**
+- Customers by Subscription Status
+- Revenue by Category
+- Sales by Category
+- Revenue by Season
+- Revenue by Age Group
+- Sales by Age Group
+- Purchases by Payment Method
+
+**Slicers**
+- Subscription Status
+- Gender
+- Category
+- Shipping Type
 
 ## Dashboard Preview
 
 ![Customer Shopping Behavior Dashboard](screenshots/dashboard-overview.png)
 
-## Business Questions
-1. What is the total revenue generated by male and female customers?
-2. Which customers used discounts but still spent above the average purchase amount?
-3. Which five products have the highest average review ratings?
-4. How do purchase amounts differ between Standard and Express Shipping?
-5. Do subscribed customers spend more than non-subscribers?
-6. Which products have the highest discount usage?
-7. How can customers be segmented into New, Returning, and Loyal customers?
-8. What are the top three most purchased products within each category?
-9. Are repeat buyers more likely to subscribe?
-10. What is the revenue contribution of each age group?
+## SQL Business Questions
 
-## Key Insights
-- Female customers generated slightly higher total revenue than male customers.
-- Discount users also included high-value customers.
-- Blouse and Dress received the highest average review ratings in the analysis.
-- Express shipping customers demonstrated higher average purchase amounts than Standard shipping customers.
-- Subscription customers contributed significantly to revenue.
+The MySQL analysis addresses these 15 questions:
+
+1. What is the total revenue generated by male and female customers?
+2. Which customers used a discount and had a purchase amount at least as high as the overall average?
+3. Which five products have the highest average review rating?
+4. How do average purchase amounts compare between Standard and Express shipping?
+5. How do purchase-record counts, average spend, and total revenue compare between subscribers and non-subscribers?
+6. Which five products have the highest percentage of purchases with a discount applied?
+7. How can records be segmented into New, Returning, and Loyal groups based on the number of previous purchases?
+8. What are the top three most purchased products within each category?
+9. Among records with more than five previous purchases, how are they distributed by subscription status?
+10. What is the revenue contribution of each age group?
+11. Which product category has the highest number of purchases?
+12. Which payment method is used most frequently?
+13. Which season has the highest average purchase amount?
+14. Which products have an average review rating below the overall average rating?
+15. What percentage of distinct customer IDs have more than one previous purchase?
+
+## Key Dashboard Observations
+
+The values below are rounded as displayed in the Power BI dashboard:
+
+- **Total revenue:** approximately **$233K** in purchase amounts.
+- **Average spend:** **$59.76**.
+- **Average review rating:** **3.75**.
+- **Repeat Customer %:** **97.87%**, according to the dashboard measure.
+- **Discount Usage %:** **43.00%**, according to the dashboard measure.
+- **Revenue by category:** Clothing is highest at approximately **$104K**, followed by Accessories (**$74K**), Footwear (**$36K**), and Outerwear (**$19K**).
+- **Sales by category:** Clothing has the highest purchase count (**1,737**), followed by Accessories (**1,240**), Footwear (**599**), and Outerwear (**324**).
+- **Revenue by season:** Fall is approximately **$60K**; Spring and Winter are approximately **$59K** each; Summer is approximately **$56K**.
+- **Purchases by payment method:** PayPal (**677**), Credit Card (**671**), Cash (**670**), Debit Card (**636**), Venmo (**634**), and Bank Transfer (**612**).
+- **Revenue by age group:** Young Adult is approximately **$62K**, Middle-Aged **$59K**, Adult **$56K**, and Senior **$56K**.
+
+*Note: “Revenue” in this project means the sum of `purchase_amount`. It is not profit. Dashboard values may be rounded for display.*
 
 ## Business Recommendations
-- Encourage customers to subscribe through exclusive benefits.
-- Introduce loyalty programs to improve customer retention.
-- Develop targeted marketing strategies for high-value customers.
-- Promote highly rated products.
-- Focus on converting new customers into returning customers.
+
+- **Category planning:** Review demand and revenue patterns in Clothing and Accessories when planning product availability and campaigns.
+- **Product performance:** Investigate lower-revenue categories to understand whether product assortment, pricing, or promotion changes may be appropriate.
+- **Customer retention:** Consider loyalty initiatives that encourage repeat purchases and monitor their results over time.
+- **Subscriptions:** Test subscriber benefits and track subscription conversion and retention rather than assuming subscription status causes higher spending.
+- **Discount strategy:** Evaluate discount usage together with cost and margin data before changing discount policies.
+- **Seasonal planning:** Use seasonal purchase patterns to inform campaign planning and continue monitoring results across future periods.
+- **Payment experience:** Review payment-method usage when prioritizing checkout support and customer experience improvements.
 
 ## Repository Contents
-| File | Description |
+
+| File or folder | Description |
 |---|---|
-| Python Notebook | Data cleaning and exploratory analysis |
-| SQL File | SQL queries and business analysis |
-| Power BI File | Interactive dashboard |
-| PDF Report | Project documentation |
-| PPTX | Project presentation |
+| `customer_shopping_behavior.csv` | Customer shopping dataset |
+| `customer_shopping_behavior_analysis.ipynb` | Python data cleaning and analysis notebook |
+| `customer_shopping_behavior_analysis.sql` | MySQL business analysis queries |
+| `customer_shopping_behavior_analysis.pbix` | Power BI dashboard file |
+| `Customer Shopping Behavior Analysis.pdf` | Project report |
+| `Business Problem  Document.pdf` | Business problem description |
+| `Customer-Shopping-Behavior-Analysis.pptx` | Project presentation |
+| `screenshots/dashboard-overview.png` | Dashboard preview image |
+| `README.md` | Project documentation |
+
+## How to Run the Project
+
+1. Clone or download this repository.
+2. Open `customer_shopping_behavior_analysis.ipynb` in Jupyter Notebook or Visual Studio Code.
+3. Ensure the required Python packages are installed, including Pandas and Matplotlib. Install any additional packages imported by the notebook.
+4. Configure your MySQL connection using your own local credentials. Do not commit passwords or other secrets to GitHub.
+5. Run the notebook cells to prepare the data and, where configured, load the cleaned data into MySQL.
+6. Open `customer_shopping_behavior_analysis.sql` in MySQL Workbench, select the `customer_behavior` database, and run the queries after the data table has been created or imported.
+7. Open `customer_shopping_behavior_analysis.pbix` in Power BI Desktop. If prompted, update the data source connection to match your environment.
 
 ## Conclusion
-This project demonstrates the practical application of Python, MySQL, and Power BI in analyzing customer shopping behavior.
 
-It showcases data cleaning, exploratory data analysis, SQL querying, dashboard development, and business insight generation.
+This project demonstrates a practical analytical workflow using Python, MySQL, and Power BI. It covers data preparation, exploratory analysis, SQL-based business questions, and interactive dashboard development. The results provide a descriptive view of customer shopping patterns and a basis for further investigation.
 
-## Acknowledgement
+## Acknowledgement and Reference
 
-This project was developed independently as part of my Data Analyst portfolio using Python, MySQL, and Power BI.
+This project was completed as a learning and portfolio exercise. The original **Customer Shopping Behavior Analysis** project by **Amlan Mohanty** was used as a tutorial and reference point. The project was subsequently extended with additional Python analysis and visualizations, additional SQL business questions, and an updated Power BI dashboard.
 
-I referred to the original Customer Shopping Behavior Analysis project by Amlan Mohanty for the dataset and initial project reference. The data cleaning, Python implementation, SQL queries, business analysis, Power BI dashboard development, insights, and recommendations were carried out independently by me.
-
-**Original Dataset & Project Reference:**  
+**Original project reference:**  
 https://github.com/amlanmohanty1/customer-trends-data-analysis-SQL-Python-PowerBI
-
-This project demonstrates my practical skills in data analysis, problem-solving, data visualization, and translating data into meaningful business insights.
